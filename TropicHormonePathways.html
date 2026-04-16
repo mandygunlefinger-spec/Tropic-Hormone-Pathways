@@ -1,0 +1,2310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tropic Hormone Pathways</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2c5f2d;
+            --secondary: #97bc62;
+            --accent: #ff6b35;
+            --bg: #faf9f6;
+            --text: #1a1a1a;
+            --card: #ffffff;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --stimulate: #4caf50;
+            --inhibit: #f44336;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            padding: 1.25rem;
+            background: var(--primary);
+            color: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px var(--shadow);
+        }
+
+        h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .mode-selector {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .mode-btn {
+            font-family: 'Poppins', sans-serif;
+            padding: 0.5rem 1.25rem;
+            border: 2px solid var(--primary);
+            background: white;
+            color: var(--primary);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .mode-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+
+        .mode-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .pathway-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .pathway-card {
+            background: var(--card);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            padding: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px var(--shadow);
+            position: relative;
+        }
+
+        .pathway-card:hover {
+            border-color: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+
+        .pathway-card.selected {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, rgba(44, 95, 45, 0.05) 0%, rgba(151, 188, 98, 0.05) 100%);
+        }
+
+        .pathway-card.completed::after {
+            content: '✓';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #4caf50;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .pathway-card h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+            color: var(--primary);
+        }
+
+        .pathway-card p {
+            font-size: 0.85rem;
+            color: #666;
+            line-height: 1.3;
+        }
+
+        .workspace {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .components-panel {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 1rem;
+            box-shadow: 0 4px 16px var(--shadow);
+            height: fit-content;
+            position: sticky;
+            top: 1rem;
+        }
+
+        .components-panel h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            margin-bottom: 0.75rem;
+            color: var(--primary);
+        }
+
+        .component-item {
+            color: white;
+            padding: 0.6rem 0.85rem;
+            margin-bottom: 0.6rem;
+            border-radius: 8px;
+            cursor: grab;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            line-height: 1.2;
+        }
+
+        .component-item.structure {
+            background: linear-gradient(135deg, #2c5f2d 0%, #1e4620 100%);
+        }
+
+        .component-item.hormone {
+            background: linear-gradient(135deg, #7b68ee 0%, #6a5acd 100%);
+        }
+
+        .component-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .component-item:active {
+            cursor: grabbing;
+        }
+
+        .component-item.used {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .canvas {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 1rem;
+            min-height: 480px;
+            box-shadow: 0 4px 16px var(--shadow);
+            position: relative;
+        }
+
+        .pathway-container {
+            position: relative;
+            width: 100%;
+            height: 480px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.5rem;
+        }
+
+        .pathway-loop {
+            position: relative;
+            width: 480px;
+            height: 480px;
+        }
+
+        .drop-zone {
+            position: absolute;
+            min-width: 110px;
+            min-height: 50px;
+            border: 2px dashed #ccc;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.62rem;
+            color: #999;
+            transition: all 0.3s ease;
+            padding: 0.35rem;
+            text-align: center;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            line-height: 1.05;
+        }
+
+        .drop-zone:hover {
+            border-color: var(--secondary);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        }
+
+        .drop-zone.drag-over {
+            border-color: var(--primary);
+            background: rgba(44, 95, 45, 0.05);
+            transform: scale(1.05);
+        }
+
+        .drop-zone.filled {
+            border-style: solid;
+            border-width: 2px;
+            color: white;
+            font-weight: 700;
+            font-size: 0.62rem;
+            box-shadow: 0 4px 16px rgba(44, 95, 45, 0.2);
+        }
+
+        .drop-zone.filled.incorrect-placement {
+            border-color: #ff9800;
+            box-shadow: 0 4px 16px rgba(255, 152, 0, 0.3);
+        }
+
+        .drop-zone.filled.structure {
+            border-color: #2c5f2d;
+            background: linear-gradient(135deg, #2c5f2d 0%, #1e4620 100%);
+        }
+
+        .drop-zone.filled.hormone {
+            border-color: #7b68ee;
+            background: linear-gradient(135deg, #7b68ee 0%, #6a5acd 100%);
+        }
+
+        .drop-zone.pre-filled {
+            border-style: solid;
+            border-color: #2c5f2d;
+            background: linear-gradient(135deg, #2c5f2d 0%, #1e4620 100%);
+            color: white;
+            font-weight: 700;
+            cursor: default;
+        }
+
+        .center-label {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            color: var(--primary);
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.98);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            border: 2px solid var(--secondary);
+            max-width: 180px;
+            line-height: 1.4;
+        }
+
+        .clickable-zone {
+            cursor: pointer;
+        }
+
+        .clickable-zone:hover {
+            box-shadow: 0 0 0 3px rgba(90, 125, 154, 0.3);
+            transform: scale(1.05);
+        }
+
+        .selected-source {
+            box-shadow: 0 0 0 4px rgba(33, 150, 243, 0.6) !important;
+            animation: pulseBlue 2s ease-in-out infinite;
+        }
+
+        @keyframes pulseBlue {
+            0%, 100% { box-shadow: 0 0 0 4px rgba(33, 150, 243, 0.6); }
+            50% { box-shadow: 0 0 0 4px rgba(33, 150, 243, 0.9); }
+        }
+
+        .feedback-zone {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.1) 0%, rgba(76, 175, 80, 0.05) 100%);
+            border-left: 4px solid var(--stimulate);
+            border-radius: 8px;
+            display: none;
+        }
+
+        .feedback-zone.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+
+        .feedback-zone.error {
+            background: linear-gradient(135deg, rgba(244, 67, 54, 0.1) 0%, rgba(244, 67, 54, 0.05) 100%);
+            border-left-color: var(--inhibit);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .feedback-zone h4 {
+            font-family: 'Poppins', sans-serif;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .check-btn, .reset-btn, .next-btn {
+            font-family: 'Poppins', sans-serif;
+            padding: 0.6rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            margin: 0.3rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .check-btn {
+            background: var(--accent);
+            color: white;
+        }
+
+        .check-btn:hover {
+            background: #e55a2b;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+        }
+
+        .reset-btn {
+            background: #666;
+            color: white;
+        }
+
+        .reset-btn:hover {
+            background: #555;
+        }
+
+        .next-btn {
+            background: var(--primary);
+            color: white;
+        }
+
+        .next-btn:hover {
+            background: #234a24;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: center;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .hint-box {
+            background: rgba(255, 107, 53, 0.1);
+            border-left: 4px solid var(--accent);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .legend {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin: 1rem 0;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .stimulate-dot { background: var(--stimulate); }
+        .inhibit-dot { background: var(--inhibit); }
+
+        .progress-tracker {
+            background: white;
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 8px var(--shadow);
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .progress-tracker h4 {
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+            font-size: 0.95rem;
+        }
+
+        .arrow-type-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .arrow-type-modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            text-align: center;
+        }
+
+        .modal-content h3 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .arrow-type-btn {
+            font-family: 'Poppins', sans-serif;
+            padding: 1rem 2rem;
+            margin: 0.5rem;
+            border: 3px solid;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            min-width: 200px;
+        }
+
+        .arrow-type-btn.stimulation {
+            background: rgba(76, 175, 80, 0.1);
+            border-color: var(--stimulate);
+            color: var(--stimulate);
+        }
+
+        .arrow-type-btn.stimulation:hover {
+            background: var(--stimulate);
+            color: white;
+        }
+
+        .arrow-type-btn.inhibition {
+            background: rgba(244, 67, 54, 0.1);
+            border-color: var(--inhibit);
+            color: var(--inhibit);
+        }
+
+        .arrow-type-btn.inhibition:hover {
+            background: var(--inhibit);
+            color: white;
+        }
+
+        .celebration-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .celebration-modal.show {
+            display: flex;
+        }
+
+        .celebration-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.4);
+            max-width: 600px;
+            text-align: center;
+            animation: celebrationBounce 0.5s ease;
+        }
+
+        @keyframes celebrationBounce {
+            0% { transform: scale(0.5); opacity: 0; }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .celebration-content h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .celebration-content p {
+            font-size: 1.3rem;
+            margin: 1rem 0;
+            line-height: 1.8;
+        }
+
+        .celebration-stats {
+            background: rgba(76, 175, 80, 0.1);
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            color: var(--primary);
+        }
+
+        @media (max-width: 768px) {
+            .workspace {
+                grid-template-columns: 1fr;
+            }
+
+            .components-panel {
+                position: static;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* Scenario mode styles */
+        .scenario-card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 16px var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .scenario-card h3 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .scenario-options {
+            display: grid;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .option-btn {
+            padding: 1rem 1.5rem;
+            border: 2px solid #ddd;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.3s ease;
+            font-family: 'Lato', sans-serif;
+            font-size: 1rem;
+        }
+
+        .option-btn:hover {
+            border-color: var(--primary);
+            background: rgba(44, 95, 45, 0.05);
+        }
+
+        .option-btn.correct {
+            border-color: var(--stimulate);
+            background: rgba(76, 175, 80, 0.1);
+        }
+
+        .option-btn.incorrect {
+            border-color: var(--inhibit);
+            background: rgba(244, 67, 54, 0.1);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            transition: width 0.5s ease;
+        }
+
+        /* Analysis Mode Prediction Buttons */
+        .prediction-btn {
+            padding: 0.7rem 1.3rem;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 500;
+        }
+
+        .prediction-btn:hover {
+            border-color: var(--primary);
+            background: rgba(44, 95, 45, 0.05);
+            transform: translateY(-2px);
+        }
+
+        .prediction-btn.selected {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(44, 95, 45, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Tropic Hormone Pathways</h1>
+            <p class="subtitle">Work through the Pathway Foundations, Physiological Application, and Disruption Analysis activities to build your understanding of tropic hormone pathways.</p>
+        </header>
+
+        <div class="mode-selector">
+            <button class="mode-btn active" data-mode="concept">Pathway Foundations</button>
+            <button class="mode-btn" data-mode="application">Physiological Application</button>
+            <button class="mode-btn" data-mode="analysis">Disruption Analysis</button>
+        </div>
+
+        <div id="conceptMode">
+            <h2 style="text-align: center; color: var(--primary); margin-bottom: 1.5rem;">🧩 Pathway Foundations: Piece Together the Axis 🧩</h2>
+            <p style="text-align: center; margin-bottom: 2rem; font-size: 1.1rem;">Place components and draw connections to construct the complete hormone pathway.</p>
+
+            <div class="pathway-selector">
+                <div class="pathway-card" data-pathway="hpt">
+                    <h3>HPT Axis</h3>
+                    <p>Metabolism and energy regulation</p>
+                </div>
+                <div class="pathway-card" data-pathway="hpa">
+                    <h3>HPA Axis</h3>
+                    <p>Stress response and cortisol control</p>
+                </div>
+            </div>
+
+            <div id="workspace" class="workspace" style="display: none;">
+                <div class="components-panel">
+                    <h3>Components</h3>
+                    <div id="componentsList"></div>
+                    
+                    <div class="legend">
+                        <div class="legend-item">
+                            <div class="legend-dot stimulate-dot"></div>
+                            <span>Stimulates</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-dot inhibit-dot"></div>
+                            <span>Inhibits</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="canvas">
+                    <div id="feedbackZone" class="feedback-zone"></div>
+                    <div id="pathwayCanvas" class="pathway-container"></div>
+                    <div class="button-group">
+                        <button class="check-btn" id="checkBtn">Check Pathway</button>
+                        <button class="check-btn" id="checkArrowsBtn" style="display: none;">Check Connections</button>
+                        <button class="reset-btn" id="resetBtn">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="applicationMode" style="display: none;">
+            <h2 style="text-align: center; color: var(--primary); margin-bottom: 1.5rem;">🩺 Physiological Application: Normal Function 🩺</h2>
+            <p style="text-align: center; margin-bottom: 2rem; font-size: 1.1rem;">Apply your knowledge to clinical scenarios showing how the pathway works normally.</p>
+            
+            <div id="scenarioAxisSelector">
+                <div class="pathway-selector">
+                    <div class="pathway-card" data-axis="hpt">
+                        <h3>HPT Axis</h3>
+                        <p>Test your understanding of thyroid hormone regulation through clinical scenarios</p>
+                    </div>
+                    <div class="pathway-card" data-axis="hpa">
+                        <h3>HPA Axis</h3>
+                        <p>Test your understanding of cortisol control through clinical scenarios</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="scenarioContent" style="display: none;">
+                <div id="scenarioCard" class="scenario-card">
+                    <div style="margin-bottom: 1rem;">
+                        <button class="reset-btn" id="backToAxisBtn" style="font-size: 0.9rem; padding: 0.5rem 1rem;">← Back to Axis Selection</button>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                    </div>
+                    <p id="scenarioProgress" style="font-family: 'Poppins', sans-serif; font-weight: 600; color: var(--primary); margin-bottom: 1rem;"></p>
+                    <h3 id="scenarioTitle"></h3>
+                    <p id="scenarioDescription" style="font-size: 1.1rem; margin-bottom: 1rem;"></p>
+                    <div id="scenarioQuestion" style="font-weight: 600; margin: 1.5rem 0 1rem 0;"></div>
+                    <div id="scenarioOptions" class="scenario-options"></div>
+                    <div id="scenarioFeedback" class="feedback-zone"></div>
+                    <div class="button-group">
+                        <button class="next-btn" id="nextScenarioBtn" style="display: none;">Next Scenario</button>
+                    </div>
+                </div>
+                <div id="scenarioCompletionMessage" style="display: none;"></div>
+            </div>
+        </div>
+
+        <!-- Analysis Mode -->
+        <div id="analysisMode" style="display: none;">
+            <h2 style="text-align: center; color: var(--primary); margin-bottom: 1.5rem;">🔬 Disruption Analysis: Predict the Cascade 🔬</h2>
+            <p style="text-align: center; margin-bottom: 2rem; font-size: 1.1rem;">Given a disruption, predict what happens to ALL hormone levels in the pathway.</p>
+            
+            <div id="analysisAxisSelector">
+                <div class="pathway-selector">
+                    <div class="pathway-card" data-analysis-axis="hpt">
+                        <h3>HPT Axis</h3>
+                        <p>Analyze a patient with thyroid disorder symptoms</p>
+                    </div>
+                    <div class="pathway-card" data-analysis-axis="hpa">
+                        <h3>HPA Axis</h3>
+                        <p>Analyze a patient with adrenal disorder symptoms</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="analysisContent" style="display: none;">
+                <div class="scenario-card">
+                    <button class="reset-btn" id="backToAnalysisBtn" style="margin-bottom: 1.5rem;">← Back</button>
+                    
+                    <h3 id="analysisTitle" style="color: var(--primary); margin-bottom: 1rem;"></h3>
+                    <div id="analysisScenario" style="background: #f5f5f5; padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;"></div>
+                    
+                    <div id="analysisPredictions"></div>
+                    
+                    <div class="button-group" style="margin-top: 2rem;">
+                        <button class="check-btn" id="submitAnalysisBtn">Submit Predictions</button>
+                    </div>
+                    
+                    <div id="analysisFeedback" class="feedback-zone" style="margin-top: 2rem;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Arrow Type Selection Modal -->
+    <div id="arrowTypeModal" class="arrow-type-modal">
+        <div class="modal-content">
+            <h3 id="arrowQuestion">Does this connection represent:</h3>
+            <p id="arrowConnectionText" style="font-size: 1.1rem; margin: 1rem 0; color: #666;"></p>
+            <div>
+                <button class="arrow-type-btn stimulation" data-type="stimulation">
+                    🟢 Stimulation<br>
+                    <small style="font-weight: normal; font-size: 0.85rem;">(activates/increases)</small>
+                </button>
+                <button class="arrow-type-btn inhibition" data-type="inhibition">
+                    🔴 Inhibition<br>
+                    <small style="font-weight: normal; font-size: 0.85rem;">(blocks/decreases)</small>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Celebration Modal -->
+    <div id="celebrationModal" class="celebration-modal">
+        <div class="celebration-content">
+            <h2>🎉 AMAZING WORK! 🎉</h2>
+            <p style="font-size: 1.5rem; font-weight: 600; color: var(--primary);">Professor G is proud of you!</p>
+            <p>You are well on your way to understanding tropic hormone pathways!</p>
+            <div class="celebration-stats">
+                3/3 Pathways Mastered ✓
+            </div>
+            <button class="check-btn" onclick="document.getElementById('celebrationModal').classList.remove('show')">Continue Learning</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        const pathwayData = {
+            hpt: {
+                name: "HPT Axis",
+                fullName: "Hypothalamus-Pituitary-Thyroid",
+                components: [
+                    { id: 'hypothalamus', label: 'Hypothalamus', order: 1, preFilled: true },
+                    { id: 'trh', label: 'Thyroid-Releasing Hormone (TRH)', order: 2 },
+                    { id: 'anterior-pituitary', label: 'Anterior Pituitary', order: 3 },
+                    { id: 'tsh', label: 'Thyroid-Stimulating Hormone (TSH)', order: 4 },
+                    { id: 'thyroid', label: 'Thyroid Gland', order: 5 },
+                    { id: 'th', label: 'T3 & T4 (Thyroid Hormones)', order: 6 },
+                    { id: 'target', label: 'Target Cells', order: 7 }
+                ],
+                arrows: [
+                    { from: 'trh', to: 'anterior-pituitary', type: 'stimulation' },
+                    { from: 'tsh', to: 'thyroid', type: 'stimulation' },
+                    { from: 'th', to: 'target', type: 'stimulation' },
+                    { from: 'th', to: 'hypothalamus', type: 'inhibition' },
+                    { from: 'th', to: 'anterior-pituitary', type: 'inhibition' }
+                ],
+                feedback: {
+                    positive: [
+                        "The hypothalamus releases TRH, which travels through the hypophyseal portal system.",
+                        "TRH stimulates the anterior pituitary to release TSH.",
+                        "TSH activates the thyroid gland to produce T3 and T4.",
+                        "T3 and T4 increase cellular metabolism (calorigenic effect).",
+                        "T3 and T4 provide negative feedback to both the pituitary and hypothalamus."
+                    ]
+                }
+            },
+            hpa: {
+                name: "HPA Axis",
+                fullName: "Hypothalamus-Pituitary-Adrenal",
+                components: [
+                    { id: 'hypothalamus', label: 'Hypothalamus', order: 1, preFilled: true },
+                    { id: 'crh', label: 'Corticotropin-Releasing Hormone (CRH)', order: 2 },
+                    { id: 'anterior-pituitary', label: 'Anterior Pituitary', order: 3 },
+                    { id: 'acth', label: 'Adrenocorticotropic Hormone (ACTH)', order: 4 },
+                    { id: 'adrenal-cortex', label: 'Adrenal Cortex', order: 5 },
+                    { id: 'cortisol', label: 'Cortisol', order: 6 },
+                    { id: 'target', label: 'Target Cells', order: 7 }
+                ],
+                arrows: [
+                    { from: 'crh', to: 'anterior-pituitary', type: 'stimulation' },
+                    { from: 'acth', to: 'adrenal-cortex', type: 'stimulation' },
+                    { from: 'cortisol', to: 'target', type: 'stimulation' },
+                    { from: 'cortisol', to: 'hypothalamus', type: 'inhibition' },
+                    { from: 'cortisol', to: 'anterior-pituitary', type: 'inhibition' }
+                ],
+                feedback: {
+                    positive: [
+                        "The hypothalamus releases CRH in response to stress.",
+                        "CRH stimulates the anterior pituitary to release ACTH.",
+                        "ACTH activates the adrenal cortex (zona fasciculata).",
+                        "The adrenal cortex produces cortisol.",
+                        "Cortisol promotes glucose generation, reduces inflammation, and provides negative feedback."
+                    ]
+                }
+            }
+        };
+
+        const scenariosByAxis = {
+            hpt: [
+                {
+                    title: 'Scenario 1: Morning Energy Needs',
+                    description: 'You wake up in the morning and your body needs to increase metabolic activity to start the day. Your cells need more energy.',
+                    question: 'What initiates the increase in thyroid hormone (T3/T4) production?',
+                    options: [
+                        { text: 'Target cells directly signal the thyroid', correct: false, feedback: 'Incorrect. Target cells don\'t directly communicate with the thyroid. The signal must go through the hypothalamus and pituitary.' },
+                        { text: 'TSH is released first, independent of TRH', correct: false, feedback: 'Incorrect. TSH release requires TRH stimulation from the hypothalamus.' },
+                        { text: 'The hypothalamus releases TRH, which triggers the pathway', correct: true, feedback: 'Correct! The hypothalamus senses the body\'s need for increased metabolism and releases TRH. This stimulates the anterior pituitary to release TSH, which then signals the thyroid to produce more T3 and T4.' },
+                        { text: 'The thyroid gland automatically increases production', correct: false, feedback: 'Incorrect. The thyroid needs a signal from the pituitary to increase production.' }
+                    ]
+                },
+                {
+                    title: 'Scenario 2: Negative Feedback in Action',
+                    description: 'Your T3 and T4 levels have reached appropriate levels to meet your body\'s current metabolic needs.',
+                    question: 'What happens to TRH and TSH production when T3/T4 levels are sufficient?',
+                    options: [
+                        { text: 'TRH and TSH production decrease due to negative feedback', correct: true, feedback: 'Correct! T3 and T4 provide negative feedback to both the hypothalamus (reducing TRH) and anterior pituitary (reducing TSH). This prevents overproduction and maintains homeostasis.' },
+                        { text: 'TRH and TSH continue at the same rate', correct: false, feedback: 'Incorrect. The pathway responds to hormone levels through feedback.' },
+                        { text: 'TRH and TSH increase to maintain T3/T4 levels', correct: false, feedback: 'Incorrect. When T3/T4 are sufficient, the upstream hormones decrease, not increase.' },
+                        { text: 'Only TSH decreases, TRH stays the same', correct: false, feedback: 'Incorrect. T3/T4 inhibit both the hypothalamus and the pituitary.' }
+                    ]
+                },
+                {
+                    title: 'Scenario 3: TSH\'s Primary Role',
+                    description: 'TSH (Thyroid-Stimulating Hormone) is released by the anterior pituitary and travels through the bloodstream.',
+                    question: 'What is TSH\'s primary function in the HPT axis?',
+                    options: [
+                        { text: 'Convert T4 into the more active T3', correct: false, feedback: 'Incorrect. While T4 to T3 conversion does occur, it happens in target tissues, not due to TSH action.' },
+                        { text: 'Inhibit TRH production in the hypothalamus', correct: false, feedback: 'Incorrect. TSH stimulates, it doesn\'t provide the negative feedback. T3/T4 provide the inhibitory feedback.' },
+                        { text: 'Directly increase metabolism in target cells', correct: false, feedback: 'Incorrect. TSH doesn\'t act directly on target cells throughout the body.' },
+                        { text: 'Stimulate the thyroid gland to produce T3 and T4', correct: true, feedback: 'Correct! TSH specifically targets the thyroid gland, stimulating it to synthesize and release thyroid hormones (T3 and T4). These thyroid hormones then travel to target cells throughout the body to regulate metabolism.' }
+                    ]
+                }
+            ],
+            hpa: [
+                {
+                    title: 'Scenario 1: Acute Stress Response',
+                    description: 'You\'re walking alone at night and suddenly hear footsteps behind you. Your body immediately activates the HPA axis to prepare for potential danger.',
+                    question: 'Which hormone is released FIRST in the HPA axis stress response?',
+                    options: [
+                        { text: 'Adrenaline from the adrenal medulla', correct: false, feedback: 'Incorrect. While adrenaline is part of the immediate stress response, it\'s not part of the HPA axis pathway.' },
+                        { text: 'ACTH from the anterior pituitary', correct: false, feedback: 'Incorrect. ACTH is released second, after CRH stimulates the pituitary.' },
+                        { text: 'Cortisol from the adrenal cortex', correct: false, feedback: 'Incorrect. Cortisol is the final hormone in the cascade, not the first.' },
+                        { text: 'CRH (Corticotropin-Releasing Hormone) from the hypothalamus', correct: true, feedback: 'Correct! The hypothalamus senses the stressor and immediately releases CRH. This triggers the anterior pituitary to release ACTH, which then signals the adrenal cortex to produce cortisol. The sequence is: CRH → ACTH → Cortisol.' }
+                    ]
+                },
+                {
+                    title: 'Scenario 2: Cortisol\'s Metabolic Role',
+                    description: 'After the HPA axis is activated during stress, cortisol is released into your bloodstream and reaches various tissues.',
+                    question: 'What is cortisol\'s primary metabolic function during the stress response?',
+                    options: [
+                        { text: 'Shut down all metabolic processes to conserve resources', correct: false, feedback: 'Incorrect. Cortisol redirects metabolism to support the stress response, not shut it down.' },
+                        { text: 'Decrease blood glucose to conserve energy', correct: false, feedback: 'Incorrect. Cortisol actually increases blood glucose, not decreases it.' },
+                        { text: 'Increase blood glucose to provide energy for the stress response', correct: true, feedback: 'Correct! Cortisol promotes gluconeogenesis (making new glucose) in the liver and mobilizes energy stores. This ensures glucose is available for the brain and muscles during stress. It also helps suppress non-essential functions like digestion and immune activity.' },
+                        { text: 'Stimulate insulin release to lower blood sugar', correct: false, feedback: 'Incorrect. Cortisol has the opposite effect - it raises blood glucose and can actually antagonize insulin.' }
+                    ]
+                },
+                {
+                    title: 'Scenario 3: Maintaining Balance',
+                    description: 'After a stressful event is over, your body needs to return cortisol levels back to normal to prevent negative effects of prolonged elevation.',
+                    question: 'How does the HPA axis prevent excessive cortisol production during normal stress responses?',
+                    options: [
+                        { text: 'Cortisol provides negative feedback to the hypothalamus and pituitary', correct: true, feedback: 'Correct! When cortisol levels rise, it inhibits both CRH release from the hypothalamus and ACTH release from the pituitary. This negative feedback loop prevents overproduction and helps return the system to baseline once the stressor is resolved.' },
+                        { text: 'The adrenal cortex automatically stops producing cortisol after 10 minutes', correct: false, feedback: 'Incorrect. The adrenal cortex continues producing cortisol as long as it receives ACTH signals. The regulation occurs through feedback, not a timer.' },
+                        { text: 'ACTH inhibits further cortisol production', correct: false, feedback: 'Incorrect. ACTH stimulates cortisol production; it doesn\'t inhibit it. The negative feedback comes from cortisol itself.' },
+                        { text: 'The hypothalamus stops responding to stress signals', correct: false, feedback: 'Incorrect. The hypothalamus continues to function; it\'s the feedback mechanism that regulates the system.' }
+                    ]
+                }
+            ]
+        };
+
+        // Analysis Mode Scenarios - Predict ENTIRE hormone cascade
+        const analysisScenarios = {
+            hpt: {
+                title: 'Patient with Thyroid Disorder',
+                scenario: 'A patient presents with the following symptoms: goiter, anxiety, jitteriness, heat intolerance, and exophthalmos (bulging eyes). Antibodies are mimicking TSH and constantly stimulating the thyroid gland.',
+                disruption: '🔴 Disruption Point: Thyroid Gland (constantly producing high T3/T4 due to antibodies)',
+                hormones: [
+                    { name: 'TRH', correct: 'low', explanation: 'Low because excessive T3/T4 provides strong negative feedback to the hypothalamus, suppressing TRH release' },
+                    { name: 'TSH', correct: 'low', explanation: 'Low because excessive T3/T4 provides negative feedback to the pituitary, AND the thyroid doesn\'t need TSH anyway (antibodies are doing the job)' },
+                    { name: 'T3/T4', correct: 'high', explanation: 'Very high because antibodies are constantly stimulating the thyroid, mimicking TSH' },
+                    { 
+                        name: 'Overall Effect', 
+                        correct: 'Hyperthyroidism',
+                        options: ['Hyperthyroidism', 'Hypothyroidism', 'Normal thyroid function'],
+                        explanation: 'Patient has hyperthyroidism (Graves\' Disease): symptoms include weight loss, anxiety, rapid heart rate, heat intolerance, and exophthalmos' 
+                    }
+                ]
+            },
+            hpa: {
+                title: 'Patient with Adrenal Disorder',
+                scenario: 'A patient presents with the following symptoms: weight gain with moon face, water retention, and elevated stress response. A tumor in the adrenal cortex is autonomously producing large amounts of cortisol, independent of ACTH signals.',
+                disruption: '🔴 Disruption Point: Adrenal Cortex (tumor producing excess cortisol)',
+                hormones: [
+                    { name: 'CRH', correct: 'low', explanation: 'Low because excessive cortisol provides strong negative feedback to the hypothalamus, suppressing CRH' },
+                    { name: 'ACTH', correct: 'low', explanation: 'Very low because excessive cortisol provides negative feedback to the pituitary. Low ACTH with high cortisol indicates primary adrenal problem!' },
+                    { name: 'Cortisol', correct: 'high', explanation: 'Very high because the adrenal tumor is producing it autonomously, regardless of ACTH levels' },
+                    { 
+                        name: 'Overall Effect', 
+                        correct: 'Cushing\'s syndrome',
+                        options: ['Cushing\'s syndrome', 'Addison\'s disease', 'Normal cortisol function'],
+                        explanation: 'Patient has Cushing\'s syndrome: weight gain (especially face/trunk), purple stretch marks, high blood pressure, diabetes, moon face, buffalo hump' 
+                    }
+                ]
+            }
+        };
+
+        let currentPathway = null;
+        let currentMode = 'concept';
+        let draggedElement = null;
+        let placedComponents = [];
+        let pathwayComplete = false;
+        let arrowsComplete = false;
+        let drawnArrows = [];
+        let selectedSource = null;
+        let pendingArrow = null;
+        let currentScenarioAxis = null;
+        let currentScenarioIndex = 0;
+        let scenarioAnswered = false;
+
+        // Track completion status - for each pathway, track completion in each mode
+        let completionStatus = {
+            hpt: {
+                concept: false,
+                application: false,
+                analysis: false
+            },
+            hpa: {
+                concept: false,
+                application: false,
+                analysis: false
+            }
+        };
+
+        // Mode switching
+        function switchToMode(mode) {
+            // Update button states
+            document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+            document.querySelector(`.mode-btn[data-mode="${mode}"]`).classList.add('active');
+            
+            currentMode = mode;
+            
+            // Hide all modes
+            document.getElementById('conceptMode').style.display = 'none';
+            document.getElementById('applicationMode').style.display = 'none';
+            document.getElementById('analysisMode').style.display = 'none';
+            
+            // Show selected mode
+            if (mode === 'concept') {
+                document.getElementById('conceptMode').style.display = 'block';
+            } else if (mode === 'application') {
+                document.getElementById('applicationMode').style.display = 'block';
+                document.getElementById('scenarioAxisSelector').style.display = 'block';
+                document.getElementById('scenarioContent').style.display = 'none';
+            } else if (mode === 'analysis') {
+                document.getElementById('analysisMode').style.display = 'block';
+                document.getElementById('analysisAxisSelector').style.display = 'block';
+                document.getElementById('analysisContent').style.display = 'none';
+            }
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        document.querySelectorAll('.mode-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                switchToMode(btn.dataset.mode);
+            });
+        });
+
+        // Global navigation functions for buttons
+        window.navigateToApplication = function(axis) {
+            console.log('========================================');
+            console.log('navigateToApplication called with axis:', axis);
+            
+            // Switch to application mode
+            document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+            document.querySelector('.mode-btn[data-mode=application]').classList.add('active');
+            document.getElementById('conceptMode').style.display = 'none';
+            document.getElementById('applicationMode').style.display = 'block';
+            document.getElementById('analysisMode').style.display = 'none';
+            
+            // Show the axis selector
+            document.getElementById('scenarioAxisSelector').style.display = 'block';
+            document.getElementById('scenarioContent').style.display = 'none';
+            
+            // Auto-click the correct axis card after a brief delay
+            setTimeout(() => {
+                const card = document.querySelector(`#applicationMode .pathway-card[data-axis="${axis}"]`);
+                console.log('Looking for card with data-axis=' + axis, card);
+                if (card) {
+                    console.log('Auto-clicking the ' + axis + ' card');
+                    card.click();
+                } else {
+                    console.error('Could not find axis card for:', axis);
+                }
+            }, 100);
+            
+            console.log('========================================');
+        };
+        
+        window.navigateToAnalysis = function(axis) {
+            console.log('navigateToAnalysis called with axis:', axis);
+            document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+            document.querySelector('.mode-btn[data-mode=analysis]').classList.add('active');
+            document.getElementById('conceptMode').style.display = 'none';
+            document.getElementById('applicationMode').style.display = 'none';
+            document.getElementById('analysisMode').style.display = 'block';
+            loadAnalysisScenario(axis);
+        };
+
+        // Pathway selection
+        document.querySelectorAll('.pathway-card').forEach(card => {
+            card.addEventListener('click', () => {
+                console.log('Pathway card clicked:', card.dataset);
+                console.log('Closest mode:', card.closest('#conceptMode') ? 'concept' : card.closest('#applicationMode') ? 'application' : card.closest('#analysisMode') ? 'analysis' : 'none');
+                
+                // Check if we're in concept mode, application mode, or analysis mode
+                if (card.closest('#conceptMode')) {
+                    // Concept mode - pathway building
+                    document.querySelectorAll('#conceptMode .pathway-card').forEach(c => c.classList.remove('selected'));
+                    card.classList.add('selected');
+                    currentPathway = card.dataset.pathway;
+                    loadPathway(currentPathway);
+                    document.getElementById('workspace').style.display = 'grid';
+                } else if (card.closest('#applicationMode')) {
+                    // Application mode - scenario selection
+                    const axis = card.dataset.axis;
+                    console.log('Application mode - axis:', axis);
+                    if (axis) {
+                        loadAxisScenarios(axis);
+                    } else {
+                        console.error('No axis found on card:', card);
+                    }
+                } else if (card.closest('#analysisMode')) {
+                    // Analysis mode
+                    const analysisAxis = card.dataset.analysisAxis;
+                    console.log('Analysis mode - axis:', analysisAxis);
+                    if (analysisAxis) {
+                        loadAnalysisScenario(analysisAxis);
+                    }
+                }
+            });
+        });
+        
+        // Additional explicit handlers for Application Mode (backup)
+        document.querySelectorAll('#applicationMode .pathway-card').forEach(card => {
+            card.addEventListener('click', () => {
+                console.log('Direct application handler - axis:', card.dataset.axis);
+                const axis = card.dataset.axis;
+                if (axis) {
+                    loadAxisScenarios(axis);
+                }
+            });
+        });
+
+        function loadPathway(pathwayKey) {
+            const pathway = pathwayData[pathwayKey];
+            placedComponents = [];
+            pathwayComplete = false;
+            arrowsComplete = false;
+            drawnArrows = [];
+            selectedSource = null;
+            
+            // Load components (exclude pre-filled hypothalamus)
+            const componentsList = document.getElementById('componentsList');
+            componentsList.innerHTML = '';
+            
+            const shuffledComponents = [...pathway.components]
+                .filter(comp => !comp.preFilled)
+                .sort(() => Math.random() - 0.5);
+            
+            shuffledComponents.forEach(comp => {
+                const div = document.createElement('div');
+                div.className = 'component-item';
+                
+                // Classify component type for color coding
+                const structures = ['hypothalamus', 'anterior-pituitary', 'thyroid', 'adrenal-cortex', 'gonads', 'target'];
+                const hormones = ['trh', 'tsh', 'crh', 'acth', 'gnrh', 'fsh-lh', 'fsh', 'lh', 'th', 'cortisol', 'sex-hormones', 'inhibin'];
+                
+                if (structures.includes(comp.id)) {
+                    div.classList.add('structure');
+                    div.dataset.componentType = 'structure';
+                } else if (hormones.includes(comp.id)) {
+                    div.classList.add('hormone');
+                    div.dataset.componentType = 'hormone';
+                }
+                
+                div.textContent = comp.label;
+                div.draggable = true;
+                div.dataset.id = comp.id;
+                div.dataset.order = comp.order;
+                
+                div.addEventListener('dragstart', (e) => {
+                    if (!div.classList.contains('used')) {
+                        draggedElement = div;
+                        e.dataTransfer.effectAllowed = 'move';
+                    } else {
+                        e.preventDefault();
+                    }
+                });
+                
+                componentsList.appendChild(div);
+            });
+            
+            // Create circular layout
+            const canvas = document.getElementById('pathwayCanvas');
+            canvas.innerHTML = '';
+            
+            const loopContainer = document.createElement('div');
+            loopContainer.className = 'pathway-loop';
+            
+            const radius = 185;
+            const centerX = 240;
+            const centerY = 240;
+            const angleOffset = -90; // Keep hypothalamus at top (12 o'clock)
+            
+            pathway.components.forEach((comp, index) => {
+                const dropZone = document.createElement('div');
+                dropZone.className = 'drop-zone';
+                dropZone.dataset.order = comp.order;
+                dropZone.dataset.id = comp.id;
+                
+                // More evenly distributed angle calculation
+                const angle = (index / pathway.components.length) * 360 + angleOffset;
+                const radian = (angle * Math.PI) / 180;
+                const x = centerX + radius * Math.cos(radian);
+                const y = centerY + radius * Math.sin(radian);
+                
+                dropZone.style.left = `${x}px`;
+                dropZone.style.top = `${y}px`;
+                dropZone.style.transform = 'translate(-50%, -50%)';
+                
+                // Pre-fill hypothalamus
+                if (comp.preFilled) {
+                    dropZone.textContent = comp.label;
+                    dropZone.classList.add('pre-filled', 'filled');
+                    dropZone.dataset.placedId = comp.id;
+                } else {
+                    dropZone.textContent = `${comp.order}`;
+                    
+                    dropZone.addEventListener('dragover', (e) => {
+                        e.preventDefault();
+                        dropZone.classList.add('drag-over');
+                    });
+                    
+                    dropZone.addEventListener('dragleave', () => {
+                        dropZone.classList.remove('drag-over');
+                    });
+                    
+                    dropZone.addEventListener('drop', (e) => {
+                        e.preventDefault();
+                        dropZone.classList.remove('drag-over');
+                        
+                        if (draggedElement && !dropZone.classList.contains('filled')) {
+                            const componentId = draggedElement.dataset.id;
+                            const componentOrder = draggedElement.dataset.order;
+                            const componentType = draggedElement.dataset.componentType;
+                            const expectedOrder = parseInt(dropZone.dataset.order);
+                            
+                            dropZone.textContent = draggedElement.textContent;
+                            dropZone.classList.add('filled');
+                            if (componentType) {
+                                dropZone.classList.add(componentType);
+                            }
+                            dropZone.dataset.placedId = componentId;
+                            
+                            // Don't show visual feedback yet - only store for checking later
+                            // Visual feedback for correct/incorrect placement removed
+                            
+                            draggedElement.classList.add('used');
+                            placedComponents.push({
+                                id: componentId,
+                                order: parseInt(componentOrder),
+                                expectedOrder: expectedOrder
+                            });
+                            
+                            // Check if all components are placed
+                            const pathway = pathwayData[currentPathway];
+                            const totalComponents = pathway.components.filter(c => !c.preFilled).length;
+                            console.log('Placed components:', placedComponents.length, 'Total needed:', totalComponents);
+                            if (placedComponents.length === totalComponents) {
+                                console.log('All components placed! Showing Check Pathway button');
+                                document.getElementById('checkBtn').style.display = 'inline-block';
+                            }
+                            
+                            draggedElement = null;
+                        }
+                    });
+                    
+                    // Allow double-clicking to remove and return to left panel
+                    dropZone.addEventListener('dblclick', (e) => {
+                        e.stopPropagation();
+                        if (dropZone.classList.contains('filled') && !dropZone.classList.contains('pre-filled')) {
+                            const componentId = dropZone.dataset.placedId;
+                            
+                            // Remove any arrows connected to this component
+                            const arrowsToRemove = drawnArrows.filter(a => a.from === componentId || a.to === componentId);
+                            arrowsToRemove.forEach(arrow => {
+                                const arrowId = `arrow-${arrow.from}-${arrow.to}`;
+                                document.querySelectorAll(`[data-arrow-id="${arrowId}"]`).forEach(el => el.remove());
+                            });
+                            drawnArrows = drawnArrows.filter(a => a.from !== componentId && a.to !== componentId);
+                            
+                            // Find the component in the left panel and make it available again
+                            const componentDiv = Array.from(document.querySelectorAll('.component-item')).find(
+                                div => div.dataset.id === componentId
+                            );
+                            if (componentDiv) {
+                                componentDiv.classList.remove('used');
+                            }
+                            
+                            // Remove from placedComponents array
+                            placedComponents = placedComponents.filter(p => p.id !== componentId);
+                            
+                            // Clear the drop zone
+                            dropZone.textContent = dropZone.dataset.order;
+                            dropZone.classList.remove('filled', 'structure', 'hormone', 'incorrect-placement');
+                            dropZone.style.opacity = '1';
+                            delete dropZone.dataset.placedId;
+                            
+                            // Hide check buttons
+                            document.getElementById('checkBtn').style.display = 'none';
+                            document.getElementById('checkArrowsBtn').style.display = 'none';
+                            
+                            // Clear feedback
+                            const feedback = document.getElementById('feedbackZone');
+                            feedback.style.display = 'none';
+                            feedback.classList.remove('show');
+                            
+                            selectedSource = null;
+                        }
+                    });
+                }
+                
+                loopContainer.appendChild(dropZone);
+            });
+            
+            // Add center label with axis name
+            const centerLabel = document.createElement('div');
+            centerLabel.className = 'center-label';
+            centerLabel.innerHTML = pathway.name;
+            loopContainer.appendChild(centerLabel);
+            
+            // Create SVG for arrows
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('width', '100%');
+            svg.setAttribute('height', '100%');
+            svg.style.position = 'absolute';
+            svg.style.top = '0';
+            svg.style.left = '0';
+            svg.style.pointerEvents = 'none';
+            svg.id = 'arrowSvg';
+            loopContainer.appendChild(svg);
+            
+            // Add marker definitions
+            let defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+            svg.appendChild(defs);
+            
+            const markerStim = document.createElementNS('http://www.w3.org/2000/svg', 'marker');
+            markerStim.setAttribute('id', 'arrowhead-stimulate');
+            markerStim.setAttribute('markerWidth', '12');
+            markerStim.setAttribute('markerHeight', '12');
+            markerStim.setAttribute('refX', '11');
+            markerStim.setAttribute('refY', '6');
+            markerStim.setAttribute('orient', 'auto');
+            markerStim.setAttribute('viewBox', '0 0 12 12');
+            const polyStim = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+            polyStim.setAttribute('points', '0,0 12,6 0,12');
+            polyStim.setAttribute('fill', '#4caf50');
+            markerStim.appendChild(polyStim);
+            defs.appendChild(markerStim);
+            
+            const markerInhib = document.createElementNS('http://www.w3.org/2000/svg', 'marker');
+            markerInhib.setAttribute('id', 'arrowhead-inhibit');
+            markerInhib.setAttribute('markerWidth', '12');
+            markerInhib.setAttribute('markerHeight', '12');
+            markerInhib.setAttribute('refX', '6');
+            markerInhib.setAttribute('refY', '6');
+            markerInhib.setAttribute('orient', 'auto');
+            markerInhib.setAttribute('viewBox', '0 0 12 12');
+            const lineInhib = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+            lineInhib.setAttribute('x1', '6');
+            lineInhib.setAttribute('y1', '0');
+            lineInhib.setAttribute('x2', '6');
+            lineInhib.setAttribute('y2', '12');
+            lineInhib.setAttribute('stroke', '#f44336');
+            lineInhib.setAttribute('stroke-width', '2.5');
+            lineInhib.setAttribute('stroke-linecap', 'round');
+            markerInhib.appendChild(lineInhib);
+            defs.appendChild(markerInhib);
+            
+            canvas.appendChild(loopContainer);
+            
+            document.getElementById('feedbackZone').style.display = 'block';
+            document.getElementById('feedbackZone').classList.add('show');
+            document.getElementById('feedbackZone').classList.remove('error');
+            document.getElementById('feedbackZone').innerHTML = '<h4>📝 Step 1: Build the Pathway</h4><p>Drag the components from the left into the numbered boxes to complete the pathway. The hypothalamus has been placed for you as a starting point. <strong>Tip:</strong> If you misplace a component, double-click it to return it to the left panel. Once all components are in the correct positions, click the Check Pathway button to receive feedback, then proceed to the next step.</p>';
+            document.getElementById('checkBtn').style.display = 'inline-block';
+            document.getElementById('checkArrowsBtn').style.display = 'none';
+        }
+
+        // Check pathway placement
+        document.getElementById('checkBtn').addEventListener('click', () => {
+            const feedback = document.getElementById('feedbackZone');
+            const pathway = pathwayData[currentPathway];
+            
+            const dropZones = Array.from(document.querySelectorAll('.drop-zone'));
+            const filledZones = dropZones.filter(zone => zone.classList.contains('filled'));
+            
+            if (filledZones.length !== pathway.components.length) {
+                feedback.innerHTML = '<h4>❌ Incomplete</h4><p>Place all components to check your pathway.</p>';
+                feedback.classList.remove('error');
+                feedback.classList.add('show');
+                feedback.style.display = 'block';
+                return;
+            }
+            
+            let allCorrect = true;
+            let incorrectPlacements = [];
+            
+            dropZones.forEach((zone) => {
+                const expectedId = zone.dataset.id;
+                const placedId = zone.dataset.placedId;
+                
+                if (placedId && placedId !== expectedId) {
+                    allCorrect = false;
+                    incorrectPlacements.push(zone.dataset.order);
+                }
+            });
+            
+            if (allCorrect) {
+                pathwayComplete = true;
+                feedback.innerHTML = `
+                    <h4>🎉 Excellent! Step 1 Complete!</h4>
+                    <p><strong>Nice work!</strong> You've correctly built the pathway structure.</p>
+                    <p><strong>Step 2: Draw the Connections</strong><br>
+                    Click on a hormone, then click on the structure it affects. Next, identify whether the effect is <strong style="color: #4caf50">Stimulatory (+)</strong> or <strong style="color: #f44336">Inhibitory (−)</strong>. Repeat this process until all connections are drawn, then click Check Connections to receive feedback.</p>
+                    <p><strong>💡 Hint:</strong> Some hormones affect more than one structure.</p>
+                `;
+                feedback.classList.remove('error');
+                feedback.classList.add('show');
+                feedback.style.display = 'block';
+                
+                // Hide check pathway button, enable arrow drawing
+                document.getElementById('checkBtn').style.display = 'none';
+                enableArrowDrawing();
+            } else {
+                feedback.innerHTML = `
+                    <h4>❌ Not quite right - but you're learning!</h4>
+                    <p>Some components are in the wrong positions. Remember the pathway flows: <strong>hypothalamus → pituitary → target gland → target cells</strong>.</p>
+                    <div class="hint-box">
+                        💪 <strong>Keep going!</strong> Try rearranging the components and check again.
+                    </div>
+                `;
+                feedback.classList.add('error');
+                feedback.classList.add('show');
+                feedback.style.display = 'block';
+            }
+        });
+
+        function enableArrowDrawing() {
+            // Make filled drop zones clickable
+            document.querySelectorAll('.drop-zone.filled').forEach(zone => {
+                zone.classList.add('clickable-zone');
+                zone.style.pointerEvents = 'auto';
+                
+                // Use addEventListener so it doesn't override the double-click handler
+                zone.addEventListener('click', function() {
+                    handleZoneClick(this);
+                });
+            });
+        }
+
+        function handleZoneClick(zone) {
+            const clickedId = zone.dataset.placedId;
+            
+            if (!selectedSource) {
+                // Select source
+                document.querySelectorAll('.drop-zone').forEach(z => z.classList.remove('selected-source'));
+                zone.classList.add('selected-source');
+                selectedSource = clickedId;
+            } else {
+                // Select target
+                if (clickedId === selectedSource) {
+                    // Clicked same zone, deselect
+                    zone.classList.remove('selected-source');
+                    selectedSource = null;
+                    return;
+                }
+                
+                // Check if arrow already exists
+                const arrowExists = drawnArrows.some(a => a.from === selectedSource && a.to === clickedId);
+                if (arrowExists) {
+                    alert('You already drew this connection!');
+                    return;
+                }
+                
+                // Show modal to choose arrow type
+                pendingArrow = { from: selectedSource, to: clickedId, fromZone: document.querySelector(`[data-placed-id="${selectedSource}"]`), toZone: zone };
+                showArrowTypeModal(selectedSource, clickedId);
+            }
+        }
+
+        function showArrowTypeModal(fromId, toId) {
+            const fromLabel = document.querySelector(`[data-placed-id="${fromId}"]`).textContent;
+            const toLabel = document.querySelector(`[data-placed-id="${toId}"]`).textContent;
+            
+            document.getElementById('arrowConnectionText').textContent = `${fromLabel} → ${toLabel}`;
+            document.getElementById('arrowTypeModal').classList.add('show');
+        }
+
+        // Arrow type selection
+        document.querySelectorAll('.arrow-type-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const type = this.dataset.type;
+                
+                if (pendingArrow) {
+                    // Draw the arrow
+                    drawnArrows.push({
+                        from: pendingArrow.from,
+                        to: pendingArrow.to,
+                        type: type
+                    });
+                    
+                    drawArrow(pendingArrow.fromZone, pendingArrow.toZone, type);
+                    
+                    // Deselect source
+                    document.querySelectorAll('.drop-zone').forEach(z => z.classList.remove('selected-source'));
+                    selectedSource = null;
+                    
+                    // Check this arrow immediately
+                    const pathway = pathwayData[currentPathway];
+                    const correctArrows = pathway.arrows;
+                    const lastDrawn = drawnArrows[drawnArrows.length - 1];
+                    
+                    const correctArrow = correctArrows.find(c => c.from === lastDrawn.from && c.to === lastDrawn.to);
+                    const feedback = document.getElementById('feedbackZone');
+                    const remainingCount = correctArrows.length - drawnArrows.length;
+                    
+                    if (correctArrow && correctArrow.type === lastDrawn.type) {
+                        // Correct!
+                        if (remainingCount === 0) {
+                            feedback.innerHTML = `
+                                <h4>✅ Perfect! That connection is correct!</h4>
+                                <p>You've drawn all ${correctArrows.length} connections for this pathway. Now click <strong>Check Connections</strong> to verify everything is correct.</p>
+                            `;
+                            document.getElementById('checkArrowsBtn').style.display = 'inline-block';
+                        } else {
+                            feedback.innerHTML = `
+                                <h4>✅ Correct!</h4>
+                                <p>That connection is right! You have <strong>${remainingCount} more connection${remainingCount > 1 ? 's' : ''}</strong> to draw in this pathway.</p>
+                            `;
+                        }
+                        feedback.classList.remove('error');
+                        feedback.classList.add('show');
+                        feedback.style.display = 'block';
+                    } else {
+                        // Incorrect
+                        const fromLabel = pendingArrow.fromZone.textContent;
+                        const toLabel = pendingArrow.toZone.textContent;
+                        
+                        let errorMsg = '';
+                        if (!correctArrow) {
+                            errorMsg = `The connection ${fromLabel} → ${toLabel} doesn't exist in this pathway.`;
+                        } else {
+                            const correctType = correctArrow.type === 'stimulation' ? 'Stimulatory (+)' : 'Inhibitory (−)';
+                            errorMsg = `${fromLabel} → ${toLabel} should be <strong>${correctType}</strong>, not ${type === 'stimulation' ? 'Stimulatory' : 'Inhibitory'}.`;
+                        }
+                        
+                        feedback.innerHTML = `
+                            <h4>❌ Not quite!</h4>
+                            <p>${errorMsg}</p>
+                            <p><strong>Hint:</strong> Click on the arrow to remove it and try again. You still have <strong>${remainingCount + 1} connection${remainingCount + 1 > 1 ? 's' : ''}</strong> to complete.</p>
+                        `;
+                        feedback.classList.add('error');
+                        feedback.classList.add('show');
+                        feedback.style.display = 'block';
+                    }
+                    
+                    pendingArrow = null;
+                }
+                
+                document.getElementById('arrowTypeModal').classList.remove('show');
+            });
+        });
+
+        function drawArrow(fromElement, toElement, type) {
+            const svg = document.getElementById('arrowSvg');
+            if (!svg) return;
+            
+            const svgRect = svg.getBoundingClientRect();
+            const fromRect = fromElement.getBoundingClientRect();
+            const toRect = toElement.getBoundingClientRect();
+            
+            const fromX = fromRect.left + fromRect.width / 2 - svgRect.left;
+            const fromY = fromRect.top + fromRect.height / 2 - svgRect.top;
+            const toX = toRect.left + toRect.width / 2 - svgRect.left;
+            const toY = toRect.top + toRect.height / 2 - svgRect.top;
+            
+            const angle = Math.atan2(toY - fromY, toX - fromX);
+            const offset = 0;
+            const startX = fromX + Math.cos(angle) * offset;
+            const startY = fromY + Math.sin(angle) * offset;
+            const endX = toX - Math.cos(angle) * offset;
+            const endY = toY - Math.sin(angle) * offset;
+            
+            // Create unique ID for this arrow set
+            const arrowId = `arrow-${fromElement.dataset.placedId}-${toElement.dataset.placedId}`;
+            
+            const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            const d = `M ${startX} ${startY} L ${endX} ${endY}`;
+            path.setAttribute('d', d);
+            path.setAttribute('stroke', type === 'stimulation' ? '#4caf50' : '#f44336');
+            path.setAttribute('stroke-width', '2.5');
+            path.setAttribute('fill', 'none');
+            path.setAttribute('marker-end', type === 'stimulation' ? 'url(#arrowhead-stimulate)' : 'url(#arrowhead-inhibit)');
+            path.setAttribute('stroke-linecap', 'round');
+            if (type === 'inhibition') {
+                path.setAttribute('stroke-dasharray', '8,5');
+            }
+            path.classList.add('user-arrow');
+            path.setAttribute('data-arrow-id', arrowId);
+            path.style.pointerEvents = 'none';
+            
+            svg.appendChild(path);
+            
+            // Add label with click handler
+            const midX = (startX + endX) / 2;
+            const midY = (startY + endY) / 2;
+            
+            const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+            rect.setAttribute('x', midX - 14);
+            rect.setAttribute('y', midY - 14);
+            rect.setAttribute('width', '28');
+            rect.setAttribute('height', '28');
+            rect.setAttribute('rx', '6');
+            rect.setAttribute('fill', type === 'stimulation' ? '#4caf50' : '#f44336');
+            rect.setAttribute('filter', 'drop-shadow(0 2px 4px rgba(0,0,0,0.2))');
+            rect.classList.add('user-arrow');
+            rect.setAttribute('data-arrow-id', arrowId);
+            rect.style.cursor = 'pointer';
+            rect.style.pointerEvents = 'auto';
+            
+            const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            text.setAttribute('x', midX);
+            text.setAttribute('y', midY + 6);
+            text.setAttribute('text-anchor', 'middle');
+            text.setAttribute('font-family', 'Space Mono, monospace');
+            text.setAttribute('font-size', '16');
+            text.setAttribute('font-weight', 'bold');
+            text.setAttribute('fill', 'white');
+            text.textContent = type === 'stimulation' ? '+' : '−';
+            text.classList.add('user-arrow');
+            text.setAttribute('data-arrow-id', arrowId);
+            text.style.pointerEvents = 'none';
+            
+            svg.appendChild(rect);
+            svg.appendChild(text);
+            
+            // Add click handler to remove arrow
+            rect.addEventListener('click', () => removeArrow(arrowId, fromElement.dataset.placedId, toElement.dataset.placedId));
+        }
+
+        function removeArrow(arrowId, fromId, toId) {
+            // Remove from drawnArrows array
+            drawnArrows = drawnArrows.filter(a => !(a.from === fromId && a.to === toId));
+            
+            // Remove SVG elements
+            document.querySelectorAll(`[data-arrow-id="${arrowId}"]`).forEach(el => el.remove());
+            
+            // Update check button visibility
+            const pathway = pathwayData[currentPathway];
+            if (drawnArrows.length < pathway.arrows.length) {
+                document.getElementById('checkArrowsBtn').style.display = 'none';
+            }
+        }
+
+        // Check arrows
+        document.getElementById('checkArrowsBtn').addEventListener('click', () => {
+            console.log('=== CHECK ARROWS CLICKED ===');
+            console.log('currentPathway at start:', currentPathway);
+            
+            const pathway = pathwayData[currentPathway];
+            const correctArrows = pathway.arrows;
+            
+            let allCorrect = true;
+            let errors = [];
+            
+            // Check each drawn arrow
+            drawnArrows.forEach(drawn => {
+                const correct = correctArrows.find(c => c.from === drawn.from && c.to === drawn.to);
+                if (!correct) {
+                    allCorrect = false;
+                    errors.push(`Connection from ${drawn.from} to ${drawn.to} doesn't exist in this pathway`);
+                } else if (correct.type !== drawn.type) {
+                    allCorrect = false;
+                    const fromLabel = document.querySelector(`[data-placed-id="${drawn.from}"]`).textContent;
+                    const toLabel = document.querySelector(`[data-placed-id="${drawn.to}"]`).textContent;
+                    errors.push(`${fromLabel} → ${toLabel} should be ${correct.type}, not ${drawn.type}`);
+                }
+            });
+            
+            // Check for missing arrows
+            correctArrows.forEach(correct => {
+                const found = drawnArrows.find(d => d.from === correct.from && d.to === correct.to);
+                if (!found) {
+                    const fromLabel = document.querySelector(`[data-placed-id="${correct.from}"]`).textContent;
+                    const toLabel = document.querySelector(`[data-placed-id="${correct.to}"]`).textContent;
+                    errors.push(`Missing connection: ${fromLabel} → ${toLabel}`);
+                    allCorrect = false;
+                }
+            });
+            
+            const feedback = document.getElementById('feedbackZone');
+            
+            if (allCorrect) {
+                arrowsComplete = true;
+                completionStatus[currentPathway].concept = true;
+                
+                // Store the axis for use in buttons
+                const completedAxis = currentPathway;
+                console.log('Setting completedAxis to:', completedAxis);
+                
+                // Mark pathway card as complete
+                document.querySelector(`[data-pathway="${currentPathway}"]`).classList.add('completed');
+                
+                // Update progress (this will show the "move on to Physiological Application" message)
+                updateProgress();
+                
+                feedback.innerHTML = `
+                    <h4>🌟 Excellent! Pathway Foundations Complete!</h4>
+                    <p><strong>Outstanding work!</strong> You've correctly identified all the connections and feedback loops.</p>
+                    <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                        ${pathway.feedback.positive.map(point => `<li>${point}</li>`).join('')}
+                    </ul>
+                    <div class="hint-box">
+                        🎯 <strong>Key Insight:</strong> Negative feedback prevents hormone overproduction - the end hormones inhibit the hypothalamus and pituitary!
+                    </div>
+                    <div style="margin-top: 1.5rem; padding: 1.2rem; background: linear-gradient(135deg, #2c5f2d 0%, #97bc62 100%); border-radius: 8px; text-align: center; color: white;">
+                        <h4 style="margin: 0 0 1rem 0; color: white;">✨ Ready to Continue?</h4>
+                        <div id="navButtonContainer" style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                        </div>
+                    </div>
+                `;
+                
+                feedback.classList.remove('error');
+                feedback.classList.add('show');
+                feedback.style.display = 'block';
+                
+                // Create buttons in JavaScript and add event listeners
+                const buttonContainer = document.getElementById('navButtonContainer');
+                
+                const appButton = document.createElement('button');
+                appButton.textContent = '→ Physiological Application';
+                appButton.style.cssText = 'padding: 0.8rem 1.5rem; background: white; color: var(--primary); border: none; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 1rem; transition: transform 0.2s;';
+                appButton.addEventListener('click', function() {
+                    window.navigateToApplication(completedAxis);
+                });
+                
+                const analysisButton = document.createElement('button');
+                analysisButton.textContent = '→ Disruption Analysis';
+                analysisButton.style.cssText = 'padding: 0.8rem 1.5rem; background: rgba(255,255,255,0.2); color: white; border: 2px solid white; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 1rem; transition: transform 0.2s;';
+                analysisButton.addEventListener('click', function() {
+                    window.navigateToAnalysis(completedAxis);
+                });
+                
+                buttonContainer.appendChild(appButton);
+                buttonContainer.appendChild(analysisButton);
+                
+                // Disable further clicking
+                document.querySelectorAll('.drop-zone').forEach(z => {
+                    z.onclick = null;
+                    z.classList.remove('clickable-zone');
+                });
+                
+                document.getElementById('checkArrowsBtn').style.display = 'none';
+                
+                // No longer need to check all complete here - updateProgress handles celebration
+            } else {
+                feedback.innerHTML = `
+                    <h4>❌ Almost there! Let's try again</h4>
+                    <p>Some connections need adjustment:</p>
+                    <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                        ${errors.map(err => `<li>${err}</li>`).join('')}
+                    </ul>
+                    <div class="hint-box">
+                        💡 <strong>Remember:</strong> Hormones <strong>stimulate</strong> their targets. The end hormones provide <strong>negative feedback</strong> to the hypothalamus and pituitary.
+                    </div>
+                    <div style="margin-top: 1rem; text-align: center;">
+                        <button class="reset-btn" onclick="location.reload()">Try Drawing Again</button>
+                    </div>
+                `;
+                feedback.classList.add('error');
+                feedback.classList.add('show');
+                feedback.style.display = 'block';
+            }
+        });
+
+        function updateProgress() {
+            // Count how many pathways are fully mastered (all 3 complete)
+            let fullyMastered = 0;
+            
+            Object.keys(completionStatus).forEach(pathway => {
+                const status = completionStatus[pathway];
+                const completed = Object.values(status).filter(v => v).length;
+                if (completed === 3) {
+                    fullyMastered++;
+                }
+            });
+            
+            // Check current pathway progress to give specific guidance (but don't show celebration - that's handled elsewhere)
+            if (currentPathway) {
+                const currentStatus = completionStatus[currentPathway];
+                const currentCompleted = Object.values(currentStatus).filter(v => v).length;
+                
+                if (currentCompleted === 1 && currentStatus.concept) {
+                    // Just completed Pathway Foundations
+                    showProgressMessage("🎯 Great work! Now move on to the Physiological Application activity.");
+                } else if (currentCompleted === 2 && currentStatus.concept && currentStatus.application) {
+                    // Just completed Physiological Application
+                    showProgressMessage("🎯 Great work! Now move on to the Disruption Analysis activity.");
+                }
+                // Note: celebration after completing all 3 is now handled in showAxisCompleteCelebration
+            }
+        }
+
+        function showProgressMessage(message) {
+            const feedback = document.getElementById('feedbackZone');
+            const currentContent = feedback.innerHTML;
+            feedback.innerHTML = currentContent + `
+                <div style="margin-top: 1rem; padding: 1rem; background: rgba(151, 188, 98, 0.2); border-radius: 8px; text-align: center; font-weight: 600; color: var(--primary);">
+                    ${message}
+                </div>
+            `;
+        }
+
+
+        // Reset
+        document.getElementById('resetBtn').addEventListener('click', () => {
+            if (currentPathway) {
+                loadPathway(currentPathway);
+            }
+        });
+
+        // Scenario Mode
+        function loadAxisScenarios(axis) {
+            console.log('=== loadAxisScenarios DEBUG ===');
+            console.log('Called with axis:', axis);
+            console.log('==============================');
+            
+            if (!scenariosByAxis[axis]) {
+                console.error('No scenarios found for axis:', axis);
+                alert(`Error: No scenarios found for axis "${axis}". Available: ${Object.keys(scenariosByAxis).join(', ')}`);
+                return;
+            }
+            
+            // Set the axis and reset
+            currentScenarioAxis = axis;
+            currentScenarioIndex = 0;
+            scenarioAnswered = false;
+            
+            document.getElementById('scenarioAxisSelector').style.display = 'none';
+            document.getElementById('scenarioContent').style.display = 'block';
+            
+            // Load first scenario
+            loadScenario(0);
+        }
+
+        // Back to axis selection
+        document.getElementById('backToAxisBtn').addEventListener('click', () => {
+            document.getElementById('scenarioAxisSelector').style.display = 'block';
+            document.getElementById('scenarioContent').style.display = 'none';
+        });
+
+        function loadScenario(index) {
+            console.log('=== loadScenario DEBUG ===');
+            console.log('index:', index);
+            console.log('currentScenarioAxis:', currentScenarioAxis);
+            console.log('scenarios array:', scenariosByAxis[currentScenarioAxis]);
+            console.log('scenarios.length:', scenariosByAxis[currentScenarioAxis]?.length);
+            console.log('index >= scenarios.length?', index >= (scenariosByAxis[currentScenarioAxis]?.length || 0));
+            console.log('=========================');
+            
+            const scenarios = scenariosByAxis[currentScenarioAxis];
+            
+            if (index >= scenarios.length) {
+                console.log('SHOWING COMPLETION MESSAGE because index >= scenarios.length');
+                // Just finished all scenarios - mark as complete
+                completionStatus[currentScenarioAxis].application = true;
+                currentPathway = currentScenarioAxis; // Set for progress message
+                updateProgress();
+                
+                // Hide scenario card, show completion message
+                document.getElementById('scenarioCard').style.display = 'none';
+                document.getElementById('scenarioCompletionMessage').innerHTML = `
+                    <div class="scenario-card">
+                        <h3>🎉 Physiological Application Complete!</h3>
+                        <p style="font-size: 1.2rem; margin: 2rem 0;">You've completed all scenarios for the ${currentScenarioAxis.toUpperCase()} Axis!</p>
+                        <div class="hint-box">
+                            <strong>Key Takeaway:</strong><br>
+                            You now understand how the ${currentScenarioAxis.toUpperCase()} axis functions normally in your body!
+                        </div>
+                        <div style="margin-top: 2rem; padding: 1.2rem; background: linear-gradient(135deg, #2c5f2d 0%, #97bc62 100%); border-radius: 8px; text-align: center; color: white;">
+                            <h4 style="margin: 0 0 1rem 0; color: white;">✨ Continue Your Learning</h4>
+                            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                                <button onclick="switchToMode('analysis'); setTimeout(() => loadAnalysisScenario('${currentScenarioAxis}'), 100);" style="padding: 0.8rem 1.5rem; background: white; color: var(--primary); border: none; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 1rem;">
+                                    → Disruption Analysis
+                                </button>
+                                <button onclick="document.getElementById('scenarioAxisSelector').style.display = 'block'; document.getElementById('scenarioContent').style.display = 'none';" style="padding: 0.8rem 1.5rem; background: rgba(255,255,255,0.2); color: white; border: 2px solid white; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 1rem;">
+                                    Try Another Axis
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                document.getElementById('scenarioCompletionMessage').style.display = 'block';
+                return;
+            }
+            
+            // Show scenario card, hide completion message
+            document.getElementById('scenarioCard').style.display = 'block';
+            document.getElementById('scenarioCompletionMessage').style.display = 'none';
+            
+            currentScenarioIndex = index;
+            scenarioAnswered = false;
+            const scenario = scenarios[index];
+            
+            document.getElementById('scenarioProgress').textContent = `Scenario ${index + 1} of ${scenarios.length} for ${currentScenarioAxis.toUpperCase()} Axis`;
+            document.getElementById('scenarioTitle').textContent = scenario.title;
+            document.getElementById('scenarioDescription').textContent = scenario.description;
+            document.getElementById('scenarioQuestion').textContent = scenario.question;
+            
+            const optionsDiv = document.getElementById('scenarioOptions');
+            optionsDiv.innerHTML = '';
+            
+            scenario.options.forEach((option, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = option.text;
+                btn.addEventListener('click', () => checkScenarioAnswer(i, option));
+                optionsDiv.appendChild(btn);
+            });
+            
+            document.getElementById('scenarioFeedback').style.display = 'none';
+            document.getElementById('scenarioFeedback').classList.remove('show', 'error');
+            document.getElementById('nextScenarioBtn').style.display = 'none';
+            
+            const progress = ((index) / scenarios.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        function checkScenarioAnswer(selectedIndex, option) {
+            const scenarios = scenariosByAxis[currentScenarioAxis];
+            const buttons = document.querySelectorAll('.option-btn');
+            const feedback = document.getElementById('scenarioFeedback');
+            
+            if (option.correct) {
+                // Correct answer - lock all buttons and show next
+                scenarioAnswered = true;
+                buttons.forEach((btn, i) => {
+                    btn.style.pointerEvents = 'none';
+                    if (scenarios[currentScenarioIndex].options[i].correct) {
+                        btn.classList.add('correct');
+                    }
+                });
+                
+                buttons[selectedIndex].classList.add('correct');
+                feedback.innerHTML = `<h4>✅ Correct!</h4><p>${option.feedback}</p>`;
+                feedback.classList.remove('error');
+                feedback.classList.add('show');
+                feedback.style.display = 'block';
+                document.getElementById('nextScenarioBtn').style.display = 'inline-block';
+            } else {
+                // Incorrect - mark this button wrong but allow retry
+                buttons[selectedIndex].classList.add('incorrect');
+                buttons[selectedIndex].style.pointerEvents = 'none';
+                
+                // Give a hint
+                const scenario = scenarios[currentScenarioIndex];
+                let hint = "Think about the sequence of the pathway and what each hormone does.";
+                
+                // Provide specific hints based on the question
+                if (scenario.title.includes('Morning Energy')) {
+                    hint = "💡 Hint: The signal must start from the top of the pathway. What structure senses the body's metabolic needs?";
+                } else if (scenario.title.includes('Negative Feedback')) {
+                    hint = "💡 Hint: When the end product is sufficient, what happens to the hormones that stimulated its production?";
+                } else if (scenario.title.includes('TSH')) {
+                    hint = "💡 Hint: TSH stands for Thyroid-Stimulating Hormone. What organ does it target?";
+                } else if (scenario.title.includes('Stress Response')) {
+                    hint = "💡 Hint: Look at the pathway diagram. Which structure is at the very top?";
+                } else if (scenario.title.includes('Metabolic Role')) {
+                    hint = "💡 Hint: During stress, your body needs quick energy. What happens to blood sugar?";
+                } else if (scenario.title.includes('Balance')) {
+                    hint = "💡 Hint: Think about the feedback loops you drew. What prevents overproduction?";
+                }
+                
+                feedback.innerHTML = `
+                    <h4>❌ Not quite right</h4>
+                    <p>${option.feedback}</p>
+                    <div class="hint-box" style="margin-top: 1rem;">
+                        ${hint}
+                    </div>
+                    <p style="margin-top: 1rem; font-weight: 600;">Try selecting another answer.</p>
+                `;
+                feedback.classList.add('error');
+                feedback.classList.add('show');
+                feedback.style.display = 'block';
+            }
+        }
+
+        document.getElementById('nextScenarioBtn').addEventListener('click', () => {
+            loadScenario(currentScenarioIndex + 1);
+        });
+
+        // ===== ANALYSIS MODE =====
+        
+        // Analysis axis selection
+        document.querySelectorAll('[data-analysis-axis]').forEach(card => {
+            card.addEventListener('click', () => {
+                const axis = card.dataset.analysisAxis;
+                loadAnalysisScenario(axis);
+            });
+        });
+
+        function loadAnalysisScenario(axis) {
+            const scenario = analysisScenarios[axis];
+            
+            document.getElementById('analysisAxisSelector').style.display = 'none';
+            document.getElementById('analysisContent').style.display = 'block';
+            
+            document.getElementById('analysisTitle').textContent = scenario.title;
+            document.getElementById('analysisScenario').innerHTML = `
+                <p style="font-size: 1.1rem; margin-bottom: 1rem;"><strong>${scenario.scenario}</strong></p>
+                <p style="color: #d32f2f; font-weight: 600; font-size: 1.05rem;">${scenario.disruption}</p>
+            `;
+            
+            // Build prediction interface
+            const predictionsDiv = document.getElementById('analysisPredictions');
+            predictionsDiv.innerHTML = '<h4 style="margin-bottom: 1.5rem; color: var(--primary);">Predict ALL hormone levels:</h4>';
+            
+            scenario.hormones.forEach((hormone, idx) => {
+                const card = document.createElement('div');
+                card.style.cssText = 'background: white; border: 2px solid #ddd; border-radius: 8px; padding: 1.2rem; margin-bottom: 1rem;';
+                
+                const isOverallEffect = hormone.name === 'Overall Effect';
+                
+                // Generate buttons
+                let buttonsHTML = '';
+                if (isOverallEffect && hormone.options) {
+                    // Use custom options for Overall Effect
+                    buttonsHTML = hormone.options.map(option => 
+                        `<button class="prediction-btn" data-idx="${idx}" data-value="${option}">${option}</button>`
+                    ).join('\n');
+                } else {
+                    // Default High/Normal/Low for hormones
+                    buttonsHTML = `
+                        <button class="prediction-btn" data-idx="${idx}" data-value="high">⬆️ High</button>
+                        <button class="prediction-btn" data-idx="${idx}" data-value="normal">➡️ Normal</button>
+                        <button class="prediction-btn" data-idx="${idx}" data-value="low">⬇️ Low</button>
+                    `;
+                }
+                
+                card.innerHTML = `
+                    <h5 style="color: var(--primary); margin-bottom: 0.8rem; font-size: 1.1rem;">${hormone.name}</h5>
+                    <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+                        ${buttonsHTML}
+                    </div>
+                `;
+                predictionsDiv.appendChild(card);
+            });
+            
+            // Add click handlers
+            document.querySelectorAll('.prediction-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Deselect all buttons for this hormone
+                    const idx = this.dataset.idx;
+                    document.querySelectorAll(`.prediction-btn[data-idx="${idx}"]`).forEach(b => {
+                        b.classList.remove('selected');
+                    });
+                    // Select this button
+                    this.classList.add('selected');
+                });
+            });
+            
+            // Store current scenario and axis
+            window.currentAnalysisScenario = scenario;
+            window.currentAnalysisAxis = axis;
+        }
+
+        // Submit predictions
+        document.getElementById('submitAnalysisBtn').addEventListener('click', () => {
+            if (!window.currentAnalysisScenario) return;
+            
+            const scenario = window.currentAnalysisScenario;
+            let allAnswered = true;
+            let correctCount = 0;
+            const results = [];
+            
+            scenario.hormones.forEach((hormone, idx) => {
+                const selected = document.querySelector(`.prediction-btn[data-idx="${idx}"].selected`);
+                if (!selected) {
+                    allAnswered = false;
+                } else {
+                    const isCorrect = selected.dataset.value === hormone.correct;
+                    if (isCorrect) correctCount++;
+                    results.push({
+                        name: hormone.name,
+                        selected: selected.dataset.value,
+                        correct: isCorrect,
+                        explanation: hormone.explanation,
+                        correctValue: hormone.correct
+                    });
+                }
+            });
+            
+            const feedbackDiv = document.getElementById('analysisFeedback');
+            
+            if (!allAnswered) {
+                feedbackDiv.innerHTML = '<h4>❌ Incomplete</h4><p>Please predict all hormone levels before submitting.</p>';
+                feedbackDiv.classList.add('error', 'show');
+                feedbackDiv.style.display = 'block';
+                return;
+            }
+            
+            // Show results
+            if (correctCount === scenario.hormones.length) {
+                // All correct - mark complete
+                let html = `<h4 style="font-size: 1.4rem; margin-bottom: 1rem;">🎉 Perfect Analysis!</h4>`;
+                html += `<p style="font-size: 1.1rem; margin-bottom: 1.5rem;">You got <strong>${correctCount}/${scenario.hormones.length}</strong> correct!</p>`;
+                
+                results.forEach(result => {
+                    html += `
+                        <div style="background: #e8f5e9; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                            <strong style="font-size: 1.05rem;">✅ ${result.name}</strong><br>
+                            <span style="margin-top: 0.5rem; display: block;">${result.explanation}</span>
+                        </div>
+                    `;
+                });
+                
+                feedbackDiv.innerHTML = html;
+                feedbackDiv.classList.remove('error');
+                feedbackDiv.classList.add('show');
+                feedbackDiv.style.display = 'block';
+                
+                // Mark Analysis Mode as complete for this axis
+                if (window.currentAnalysisAxis) {
+                    completionStatus[window.currentAnalysisAxis].analysis = true;
+                    currentPathway = window.currentAnalysisAxis; // Set for progress message
+                    
+                    // Check if this completes one pathway or both
+                    const currentStatus = completionStatus[window.currentAnalysisAxis];
+                    const currentCompleted = Object.values(currentStatus).filter(v => v).length;
+                    const fullyMastered = Object.values(completionStatus).filter(axis => 
+                        Object.values(axis).filter(v => v).length === 3
+                    ).length;
+                    
+                    updateProgress();
+                    
+                    // Show celebration if one axis complete
+                    if (currentCompleted === 3) {
+                        // This completes all 3 activities for this axis
+                        showAxisCompleteCelebration(window.currentAnalysisAxis, fullyMastered);
+                    }
+                }
+            } else {
+                // Some wrong - give hints and allow retry
+                let html = `<h4 style="font-size: 1.4rem; margin-bottom: 1rem;">📚 Not Quite - Try Again!</h4>`;
+                html += `<p style="font-size: 1.1rem; margin-bottom: 1.5rem;">You got <strong>${correctCount}/${scenario.hormones.length}</strong> correct.</p>`;
+                
+                let hasWrong = false;
+                results.forEach(result => {
+                    if (result.correct) {
+                        html += `
+                            <div style="background: #e8f5e9; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                                <strong style="font-size: 1.05rem;">✅ ${result.name}: ${result.selected.toUpperCase()}</strong><br>
+                                <span style="margin-top: 0.5rem; display: block; color: #2e7d32;">Correct!</span>
+                            </div>
+                        `;
+                    } else {
+                        hasWrong = true;
+                        html += `
+                            <div style="background: #ffebee; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                                <strong style="font-size: 1.05rem;">❌ ${result.name}: ${result.selected.toUpperCase()}</strong><br>
+                                <span style="margin-top: 0.5rem; display: block; color: #c62828;">Not quite. Think about the feedback loops...</span>
+                            </div>
+                        `;
+                    }
+                });
+                
+                if (hasWrong) {
+                    html += `
+                        <div class="hint-box" style="margin-top: 1.5rem;">
+                            <strong>💡 Hint:</strong> Remember negative feedback! When end hormones are high, they inhibit the hypothalamus and pituitary. When end hormones are low, the upstream hormones increase to compensate.
+                        </div>
+                        <p style="margin-top: 1rem; text-align: center; font-weight: 600;">Adjust your predictions above and click Submit again.</p>
+                    `;
+                }
+                
+                feedbackDiv.innerHTML = html;
+                feedbackDiv.classList.add('error');
+                feedbackDiv.classList.add('show');
+                feedbackDiv.style.display = 'block';
+            }
+        });
+
+        // Back button
+        document.getElementById('backToAnalysisBtn').addEventListener('click', () => {
+            document.getElementById('analysisContent').style.display = 'none';
+            document.getElementById('analysisAxisSelector').style.display = 'block';
+            document.getElementById('analysisFeedback').style.display = 'none';
+        });
+
+        // Show celebration when one axis is complete
+        function showAxisCompleteCelebration(axis, totalComplete) {
+            const modal = document.getElementById('celebrationModal');
+            const otherAxis = axis === 'hpt' ? 'HPA' : 'HPT';
+            
+            if (totalComplete === 1) {
+                // First axis complete - celebrate and suggest other axis
+                modal.innerHTML = `
+                    <div style="background: white; border-radius: 16px; padding: 2rem; max-width: 500px; text-align: center; position: relative;">
+                        <h2 style="color: var(--primary); margin-bottom: 1rem;">🎉 Congratulations!</h2>
+                        <p style="font-size: 1.5rem; font-weight: 600; color: var(--primary); margin: 1rem 0;">Professor G is proud of you!</p>
+                        <p style="font-size: 1.1rem; margin: 1.5rem 0;">You've completed all activities for the <strong>${axis.toUpperCase()} axis</strong>!</p>
+                        <div class="hint-box" style="margin: 1.5rem 0;">
+                            <strong>Keep going!</strong><br>
+                            Try the <strong>${otherAxis} axis</strong> to complete your understanding of tropic hormone pathways.
+                        </div>
+                        <button onclick="document.getElementById('celebrationModal').classList.remove('show'); switchToMode('concept'); setTimeout(() => { const card = document.querySelector('[data-pathway=\\'${axis === 'hpt' ? 'hpa' : 'hpt'}\\']'); if(card) card.click(); }, 100);" style="padding: 1rem 2rem; background: var(--primary); color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 1.1rem; margin-top: 1rem;">
+                            → Try ${otherAxis} Axis
+                        </button>
+                        <button onclick="document.getElementById('celebrationModal').classList.remove('show');" style="padding: 0.8rem 1.5rem; background: white; color: var(--primary); border: 2px solid var(--primary); border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 1rem; margin-top: 1rem; margin-left: 0.5rem;">
+                            Close
+                        </button>
+                    </div>
+                `;
+                modal.classList.add('show');
+                confetti({
+                    particleCount: 150,
+                    spread: 80,
+                    origin: { y: 0.6 }
+                });
+            } else if (totalComplete === 2) {
+                // Both axes complete - restore original content and show final celebration
+                modal.innerHTML = `
+                    <div style="background: white; border-radius: 16px; padding: 2rem; max-width: 500px; text-align: center; position: relative;">
+                        <h2 style="color: var(--primary); margin-bottom: 1rem;">🎉 Outstanding Achievement!</h2>
+                        <p style="font-size: 1.8rem; font-weight: 600; color: var(--primary); margin: 1rem 0;">Professor G is proud of you!</p>
+                        <p style="font-size: 1.2rem; margin: 1.5rem 0;">You've mastered <strong>BOTH</strong> tropic hormone pathways!</p>
+                        <div style="background: linear-gradient(135deg, #2c5f2d 0%, #97bc62 100%); padding: 1.5rem; border-radius: 12px; color: white; margin: 1.5rem 0;">
+                            <strong style="font-size: 1.1rem;">You now understand:</strong>
+                            <ul style="text-align: left; margin: 1rem 0 0 1.5rem; line-height: 1.8;">
+                                <li>How the HPT axis regulates metabolism</li>
+                                <li>How the HPA axis manages stress response</li>
+                                <li>The role of negative feedback in homeostasis</li>
+                                <li>How disruptions affect hormone cascades</li>
+                            </ul>
+                        </div>
+                        <button onclick="document.getElementById('celebrationModal').classList.remove('show');" style="padding: 1rem 2rem; background: var(--primary); color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 1.1rem; margin-top: 1rem;">
+                            Celebrate! 🎉
+                        </button>
+                    </div>
+                `;
+                modal.classList.add('show');
+                confetti({
+                    particleCount: 200,
+                    spread: 100,
+                    origin: { y: 0.6 }
+                });
+            }
+        }
+    </script>
+</body>
+</html>
